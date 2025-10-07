@@ -1,0 +1,30 @@
+server:
+  port: 7073 # Running on a unique port
+
+spring:
+  application:
+    name: customer-service # Registers with Eureka under this name
+  
+  # MySQL Database Configuration
+  datasource:
+    url: jdbc:mysql://localhost:3306/customer_db # CHANGE THIS: Use your database name
+    username: root # CHANGE THIS: Your MySQL username
+    password: root@123 # CHANGE THIS: Your MySQL password
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # JPA (Hibernate) Configuration
+  jpa:
+    hibernate:
+      ddl-auto: update # Automatically update the database schema (use 'validate' in production)
+    show-sql: true # Log SQL queries to the console
+    properties:
+      hibernate:
+        format_sql: true
+
+# Eureka Client Configuration
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka # Location of the Eureka Server
+    fetch-registry: true
+    register-with-eureka: true
